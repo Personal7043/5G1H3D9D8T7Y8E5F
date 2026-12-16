@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: live-checker-stream
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CHANNEL_CONFIG_PATH
+        value: /etc/secrets/render_config.json
+      - key: REFRESH_INTERVAL_HOURS
+        value: "4"
+      - key: KEEPALIVE_ENABLED
+        value: "true"
+      - key: KEEPALIVE_INTERVAL_SECONDS
+        value: "300"
+      - key: HLS_OUTPUT_DIR
+        value: /tmp/live-checker-hls

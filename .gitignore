@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/
+*.log
+channels.json
+manual_links.json
+final.m3u8
+render_config.json
